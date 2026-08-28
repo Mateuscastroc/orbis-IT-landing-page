@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbis TI — Soluções em Tecnologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #060810;
+    --bg2: #0c0f1a;
+    --bg3: #111525;
+    --accent: #00d4ff;
+    --accent2: #7b5cff;
+    --accent3: #00ffb3;
+    --text: #eef0f8;
+    --muted: #7a82a0;
+    --border: rgba(255,255,255,0.07);
+    --card-bg: rgba(255,255,255,0.03);
+    --glow: rgba(0, 212, 255, 0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    backdrop-filter: blur(20px);
+    background: rgba(6, 8, 16, 0.85);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  nav ul {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav ul a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000 !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    font-size: 0.875rem;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85; color: #000 !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+
+  .orb1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+    top: -100px; left: -100px;
+  }
+
+  .orb2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(123,92,255,0.1) 0%, transparent 70%);
+    bottom: -50px; right: -100px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    max-width: 900px;
+    position: relative;
+  }
+
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 560px;
+    margin: 1.75rem auto 2.5rem;
+    line-height: 1.75;
+    position: relative;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.875rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,212,255,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.95rem;
+    padding: 0.875rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 5rem;
+    position: relative;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 6rem 5%;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    max-width: 600px;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-top: 1rem;
+    line-height: 1.75;
+  }
+
+  /* ─── SERVICES ─── */
+  #servicos { background: var(--bg2); }
+
+  .services-header {
+    display: flex; flex-direction: column;
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 2rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover { background: var(--bg3); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.15);
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── WHY ─── */
+  #diferenciais {
+    background: var(--bg);
+  }
+
+  .diff-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .diff-layout { grid-template-columns: 1fr; gap: 3rem; }
+    nav ul { display: none; }
+  }
+
+  .diff-list {
+    display: flex; flex-direction: column; gap: 1.75rem;
+  }
+
+  .diff-item {
+    display: flex; gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .diff-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    padding-top: 0.15rem;
+    min-width: 24px;
+  }
+
+  .diff-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .diff-content p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .diff-visual {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diff-visual::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .terminal {
+    background: #0a0d18;
+    border: 1px solid rgba(0,212,255,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    padding: 0.6rem 1rem;
+    background: rgba(255,255,255,0.03);
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .t-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+
+  .terminal-body {
+    padding: 1.25rem 1.25rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  .t-green { color: #00ffb3; }
+  .t-blue { color: var(--accent); }
+  .t-muted { color: #4a5270; }
+  .t-white { color: #c8d0e8; }
+
+  /* ─── PROCESS ─── */
+  #processo { background: var(--bg2); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    margin-top: 3.5rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 10%, var(--border) 90%, transparent);
+  }
+
+  .step {
+    padding: 0 1.5rem 0 0;
+    position: relative;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .step:hover .step-num {
+    background: rgba(0,212,255,0.08);
+    border-color: var(--accent);
+  }
+
+  .step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .step p {
+    font-size: 0.825rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── CONTACT ─── */
+  #contato { background: var(--bg); }
+
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .contact-wrap { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    .process-steps { gap: 2rem; }
+    .step { padding: 0; }
+  }
+
+  .contact-info p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-top: 1rem;
+  }
+
+  .contact-links {
+    margin-top: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+
+  .form-group {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+
+  label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  input, textarea, select {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  input:focus, textarea:focus {
+    border-color: rgba(0,212,255,0.4);
+  }
+
+  textarea { resize: vertical; min-height: 110px; }
+
+  .form-submit {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    padding: 0.875rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .footer-social {
+    display: flex; gap: 0.75rem;
+  }
+
+  .footer-social a {
+    width: 36px; height: 36px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .footer-social a:hover {
+    color: var(--accent);
+    border-color: rgba(0,212,255,0.3);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero-badge { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-actions { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Orbis<span>.</span>TI</a>
+  <ul>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#contato" class="nav-cta">Fale conosco</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Soluções em Tecnologia da Informação
+  </div>
+
+  <h1>Sua empresa no<br>ritmo da <em>tecnologia</em></h1>
+
+  <p class="hero-sub">
+    A Orbis TI oferece suporte técnico, infraestrutura e consultoria especializada para empresas que buscam eficiência e crescimento com segurança digital.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contato" class="btn-primary">Solicitar orçamento</a>
+    <a href="#servicos" class="btn-outline">Conheça os serviços</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">+200</div>
+      <div class="stat-label">Clientes atendidos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Satisfação</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Suporte disponível</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">+5 anos</div>
+      <div class="stat-label">De experiência</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-inner">
+    <div class="services-header">
+      <p class="section-tag">— O que oferecemos</p>
+      <h2 class="section-title">Soluções completas<br>em <em>TI</em></h2>
+      <p class="section-sub">Do suporte ao usuário até projetos de infraestrutura complexos, cuidamos de tudo para você focar no seu negócio.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3 class="service-title">Suporte Técnico</h3>
+        <p class="service-desc">Atendimento remoto e presencial para resolução de problemas de hardware, software e sistemas operacionais com agilidade.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔒</div>
+        <h3 class="service-title">Segurança da Informação</h3>
+        <p class="service-desc">Proteção de dados, antivírus corporativo, firewall e políticas de segurança para proteger os ativos digitais da sua empresa.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3 class="service-title">Redes e Infraestrutura</h3>
+        <p class="service-desc">Projeto, instalação e manutenção de redes cabeadas e Wi-Fi empresariais para máximo desempenho e confiabilidade.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <h3 class="service-title">Cloud Computing</h3>
+        <p class="service-desc">Migração, gestão e otimização de ambientes em nuvem (AWS, Azure, Google Cloud) com redução de custos e alta disponibilidade.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗄️</div>
+        <h3 class="service-title">Backup e Recuperação</h3>
+        <p class="service-desc">Soluções de backup automatizado e planos de recuperação de desastres para garantir a continuidade do seu negócio.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3 class="service-title">Consultoria em TI</h3>
+        <p class="service-desc">Análise estratégica da sua TI com recomendações personalizadas para redução de custos e aumento de produtividade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="section-inner">
+    <div class="diff-layout">
+      <div>
+        <p class="section-tag">— Por que nos escolher</p>
+        <h2 class="section-title">Tecnologia com<br><em>propósito</em></h2>
+        <p class="section-sub">Mais do que resolver problemas técnicos — somos parceiros estratégicos do seu crescimento.</p>
+        <div class="diff-list" style="margin-top: 2.5rem;">
+          <div class="diff-item">
+            <span class="diff-num">01</span>
+            <div class="diff-content">
+              <h3>Atendimento rápido e humanizado</h3>
+              <p>Tempo de resposta abaixo de 2 horas. Equipe treinada para ouvir e entender o seu problema antes de agir.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <span class="diff-num">02</span>
+            <div class="diff-content">
+              <h3>Equipe certificada</h3>
+              <p>Profissionais com certificações reconhecidas pelo mercado: CompTIA, Microsoft, Cisco e Google Cloud.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <span class="diff-num">03</span>
+            <div class="diff-content">
+              <h3>Contrato transparente</h3>
+              <p>Sem surpresas. Planos claros, escopo definido e relatórios mensais detalhados sobre toda a nossa atuação.</p>
+            </div>
+          </div>
+          <div class="diff-item">
+            <span class="diff-num">04</span>
+            <div class="diff-content">
+              <h3>Suporte 24/7</h3>
+              <p>Monitoramento proativo e atendimento emergencial para que sua operação nunca pare, a qualquer hora.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="diff-visual">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="t-dot" style="background:#ff5f57;"></div>
+            <div class="t-dot" style="background:#ffbd2e;"></div>
+            <div class="t-dot" style="background:#28c840;"></div>
+            <span style="margin-left:0.5rem; font-size:0.7rem; color:#4a5270;">orbis-monitor</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-muted">~</span> <span class="t-green">orbis</span> <span class="t-white">scan --network</span></div>
+            <div><span class="t-muted">→</span> <span class="t-blue">Verificando 24 dispositivos...</span></div>
+            <div style="height:0.5rem;"></div>
+            <div><span class="t-green">✔</span> <span class="t-white">Firewall</span> <span class="t-green">ativo</span></div>
+            <div><span class="t-green">✔</span> <span class="t-white">Backup</span> <span class="t-green">atualizado às 03:00</span></div>
+            <div><span class="t-green">✔</span> <span class="t-white">Antivírus</span> <span class="t-green">atualizado</span></div>
+            <div><span class="t-green">✔</span> <span class="t-white">SSL</span> <span class="t-green">válido por 89 dias</span></div>
+            <div style="height:0.5rem;"></div>
+            <div><span class="t-muted">→</span> <span class="t-blue">Uptime:</span> <span class="t-white">99,98% nos últimos 30d</span></div>
+            <div><span class="t-muted">→</span> <span class="t-blue">Alertas:</span> <span class="t-green">nenhum crítico</span></div>
+            <div style="height:0.5rem;"></div>
+            <div><span class="t-green">✔ Ambiente saudável</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-inner">
+    <p class="section-tag">— Como trabalhamos</p>
+    <h2 class="section-title">Processo simples,<br><em>resultado eficiente</em></h2>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Diagnóstico</h3>
+        <p>Analisamos o ambiente tecnológico da empresa, identificando pontos de melhoria e riscos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Proposta</h3>
+        <p>Elaboramos um plano personalizado com soluções, prazos e investimentos detalhados.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Implementação</h3>
+        <p>Executamos o projeto com o mínimo de impacto no dia a dia da sua operação.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Monitoramento</h3>
+        <p>Acompanhamento contínuo com relatórios e suporte para garantir o pleno funcionamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-inner">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <p class="section-tag">— Entre em contato</p>
+        <h2 class="section-title">Pronto para<br><em>começar?</em></h2>
+        <p>Fale com a nossa equipe e descubra como podemos transformar a TI da sua empresa. Atendemos em Londrina e região.</p>
+        <div class="contact-links">
+          <a href="https://instagram.com/orbis_ti" class="contact-link" target="_blank">
+            <div class="contact-link-icon">📷</div>
+            @orbis_ti no Instagram
+          </a>
+          <a href="https://wa.me/5543999999999" class="contact-link" target="_blank">
+            <div class="contact-link-icon">💬</div>
+            WhatsApp — (43) 9 9999-9999
+          </a>
+          <a href="mailto:contato@orbisti.com.br" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            contato@orbisti.com.br
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" placeholder="Seu nome">
+            </div>
+            <div class="form-group">
+              <label>Empresa</label>
+              <input type="text" placeholder="Nome da empresa">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label>Serviço de interesse</label>
+            <select>
+              <option value="">Selecione um serviço</option>
+              <option>Suporte Técnico</option>
+              <option>Segurança da Informação</option>
+              <option>Redes e Infraestrutura</option>
+              <option>Cloud Computing</option>
+              <option>Backup e Recuperação</option>
+              <option>Consultoria em TI</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea placeholder="Descreva brevemente a necessidade da sua empresa..."></textarea>
+          </div>
+          <button class="form-submit">Enviar mensagem →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Orbis<span>.</span>TI</div>
+  <p class="footer-copy">© 2025 Orbis TI — Todos os direitos reservados</p>
+  <div class="footer-social">
+    <a href="https://instagram.com/orbis_ti" target="_blank" title="Instagram">📷</a>
+    <a href="https://wa.me/5543999999999" target="_blank" title="WhatsApp">💬</a>
+    <a href="mailto:contato@orbisti.com.br" title="E-mail">✉️</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.form-submit').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.textContent = 'Mensagem enviada ✔';
+    this.style.background = '#00ffb3';
+    setTimeout(() => {
+      this.textContent = 'Enviar mensagem →';
+      this.style.background = 'var(--accent)';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
